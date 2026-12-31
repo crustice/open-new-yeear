@@ -50,12 +50,11 @@ let typingRunId = 0;
 const FINAL_LETTER_CONTENT = {
   salutation: "Happy New Year, My Favorite Person!",
   para1:
-    "Terima kasih sudah hadir dan menemani perjalanan sepanjang tahun 2026 ini. Setiap langkah, cerita sederhana, dan tawa yang terbagi membuat tahun ini terasa jauh lebih hangat dan berarti.",
+    "As we welcome 2027, aku cuma mau bilang how grateful I am to have you around. Thank you for every little moment we've shared, obrolan random, jokes, tawa, cerita kita dan bahkan hari-hari yang mungkin ngga selalu mudah buat kita. Looking back at everything, I'm genuinely happy that we got to experience all of those things together. kamu mungkin ngga sadar seberapa besar hal yang kamu bawa ke hari-hariku, but i hope you know how much i adore you and how special you are to me. aku sayang kamu, more than i could ever put into words.",
   para2:
-    "Dari momen pertama yang manis sampai hari-hari paling spontan dan tak terduga, semua kenangan kecil itu selalu punya tempat istimewa. Terima kasih untuk hal-hal kecil, perhatian tulus, dan kesabaran yang selalu bikin nyaman.",
-  para3:
-    "Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, dan mimpi yang satu per satu terwujud. Mari kita buka lembaran baru ini dengan senyum dan cerita yang lebih indah lagi.",
-  signature: "Always yours",
+    "For this new year, I hope life treats you gently. Semoga banyak hal baik datang menghampirimu, semua yang sedang kamu usahakan bisa perlahan tercapai, dan kamu selalu punya alasan untuk tersenyum. please take good care of yourself, jangan terlalu keras sama diri sendiri, and never forget to give yourself enough rest. i hope 2027 gives us more chances to laugh together, share little stories, and create even more beautiful memories. Here's to another year of us, and hopefully many more moments together. I love you lots, always kairoo! ♡",
+  para3: "",
+  signature: "Cathleya Ailydore",
 };
 
 // ===== BACKGROUND MUSIC: FADE IN & FADE OUT =====
@@ -511,9 +510,11 @@ async function startFinalLetterTyping() {
   if (!ok3) return;
   await new Promise((r) => setTimeout(r, 320));
 
-  const ok4 = await typeText(s3Para3, FINAL_LETTER_CONTENT.para3, 30, currentRun);
-  if (!ok4) return;
-  await new Promise((r) => setTimeout(r, 360));
+  if (FINAL_LETTER_CONTENT.para3) {
+    const ok4 = await typeText(s3Para3, FINAL_LETTER_CONTENT.para3, 30, currentRun);
+    if (!ok4) return;
+    await new Promise((r) => setTimeout(r, 360));
+  }
 
   s3SignatureWrap.classList.add("show");
   const ok5 = await typeText(s3Signature, FINAL_LETTER_CONTENT.signature, 58, currentRun);
